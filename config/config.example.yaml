@@ -1,0 +1,63 @@
+# SmartDesk 配置文件（复制为 config.yaml 后修改）
+#
+# 使用方式：
+#   copy config\config.example.yaml config\config.yaml
+
+desktop:
+  # 用户桌面路径，留空则自动检测 %USERPROFILE%\Desktop
+  path: ""
+
+organize:
+  # 桌面上的总收纳文件夹，所有分类子文件夹放在其内，保持桌面简洁
+  # 整理后结构：Desktop/SmartDesk/工具|游戏|文件|其他/
+  root_folder: "SmartDesk"
+
+  # 固定四类（LLM 只能归入以下类别）
+  categories:
+    工具: "直播软件、编程开发工具、IDE、编辑器等生产力/创作工具"
+    游戏: "各类游戏客户端、游戏平台及游戏相关快捷方式"
+    文件: "图片、文档、表格、PDF、PPT、压缩包等文件资料"
+    其他: "日常社交与娱乐软件，如微信、QQ、网易云音乐、浏览器等"
+
+schedule:
+  enabled: true
+  # 每周日 22:00（cron: 分 时 日 月 星期，0=周日）
+  cron: "0 22 * * 0"
+
+llm:
+  # 单次请求最多处理的文件数（桌面文件多时分批调用）
+  batch_size: 50
+  language: zh
+
+zones:
+  # 图标区域（M3 实现），四块分区对应四个类别
+  # origin: [col, row]  图标网格左上角；cols/rows: 区域大小
+  #
+  #   col 0-3        col 4-7        col 8-11       col 12-15
+  #   ┌──────────┐   ┌──────────┐   ┌──────────┐   ┌──────────┐
+  #   │   工具   │   │   游戏   │   │   文件   │   │   其他   │
+  #   └──────────┘   └──────────┘   └──────────┘   └──────────┘
+  default:
+    origin: [12, 0]
+    cols: 4
+    rows: 12
+  工具:
+    origin: [0, 0]
+    cols: 4
+    rows: 12
+  游戏:
+    origin: [4, 0]
+    cols: 4
+    rows: 12
+  文件:
+    origin: [8, 0]
+    cols: 4
+    rows: 12
+  其他:
+    origin: [12, 0]
+    cols: 4
+    rows: 12
+
+paths:
+  snapshot_dir: data/snapshots
+  report_dir: logs/reports
